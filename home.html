@@ -1,0 +1,51 @@
+<!--MADE BY DEADCODE Copyright 2026 © -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script defer src="https://pyscript.net/latest/pyscript.js"></script>
+    <title>Search For</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        h1 {
+            color: #333;
+        }
+        input {
+            padding: 10px;
+            width: 300px;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Search For Trends</h1>
+    <p>What Does Trends says about this topic?<br>Feel Free to write anything ❤</p>
+    <input type="text" id="searchInput" placeholder="Enter a topic...">
+    <button onclick="add_topic()">Search</button>
+    <p>Results will appear in New Page.</p>
+    <p id="results"></p>
+    <script>
+        function add_topic() {
+            const topic = document.getElementById('searchInput').value.trim();
+            if (topic) {
+                const encodedQuery = encodeURIComponent(topic);
+                window.open(`https://www.google.com/search?q=${encodedQuery}`, "_blank");
+                // Here you can add code to handle the search functionality
+            } else {
+                alert('Please enter a topic to search for.');
+            }
+        }
+    </script>
+    
+</body>
+</html>
